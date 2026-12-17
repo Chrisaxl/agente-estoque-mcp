@@ -1,0 +1,13 @@
+.env
+.env.*
+.venv/
+__pycache__/
+*.py[cod]
+.adk/
+*.db
+*.db-*
+*.sqlite
+*.sqlite3
+*.exe
+.vscode/
+.cursor/

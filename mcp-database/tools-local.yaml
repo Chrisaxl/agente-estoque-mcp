@@ -1,0 +1,45 @@
+kind: source
+name: estoque-local
+type: sqlite
+database: ":memory:"
+---
+kind: tool
+name: search-all-products-inventory
+type: sqlite-sql
+source: estoque-local
+description: Busca produtos fictícios do estoque pelo nome.
+parameters:
+  - name: search_term
+    type: string
+    description: Parte do nome do produto.
+statement: |
+  WITH produto(nome, categoria, preco, status_ativo, total_stock) AS (
+    VALUES ('Painel Solar Demo', 'Energia solar', 599.90, 1, 3),
+           ('Inversor Solar 3 kW Demo', 'Energia solar', 2499.00, 1, 4),
+           ('Microinversor Solar Demo', 'Energia solar', 1299.00, 1, 6),
+           ('Controlador de Carga Solar Demo', 'Energia solar', 289.90, 1, 0),
+           ('Conector Solar MC4 Demo', 'Energia solar', 18.90, 1, 36),
+           ('Cabo Solar 6 mm² Demo', 'Energia solar', 179.90, 1, 8),
+           ('Cabo Flexível Demo', 'Elétrica', 49.90, 1, 12),
+           ('Disjuntor Bipolar 32 A Demo', 'Elétrica', 42.90, 1, 18),
+           ('Tomada 20 A Demo', 'Elétrica', 16.90, 1, 42),
+           ('Interruptor Simples Demo', 'Elétrica', 14.90, 1, 27),
+           ('Caixa de Distribuição Demo', 'Elétrica', 89.90, 1, 9),
+           ('Lâmpada LED 9 W Demo', 'Iluminação', 9.90, 1, 50),
+           ('Refletor LED 50 W Demo', 'Iluminação', 68.90, 1, 0),
+           ('Fita LED 5 m Demo', 'Iluminação', 34.90, 0, 2),
+           ('Cimento 50 kg Demo', 'Construção', 37.90, 1, 65),
+           ('Argamassa AC-II 20 kg Demo', 'Construção', 29.90, 1, 32),
+           ('Tubo PVC 25 mm Demo', 'Hidráulica', 24.90, 1, 21),
+           ('Registro Esfera 25 mm Demo', 'Hidráulica', 22.90, 1, 14)
+  )
+  SELECT nome, categoria, preco, status_ativo, total_stock
+  FROM produto
+  WHERE lower(nome) LIKE '%' || lower(?) || '%'
+  ORDER BY nome
+  LIMIT 25;
+---
+kind: toolset
+name: produtos
+tools:
+  - search-all-products-inventory
