@@ -2,6 +2,14 @@
 
 Projeto de estudo da formação **Afya — Agentes de IA para Desenvolvedores**, da DIO. O agente conversa em português e consulta um catálogo fictício para informar **preço, categoria, status do cadastro e quantidade em estoque**.
 
+## 🎬 Demonstração do agente
+
+[![Demonstração em vídeo do agente consultando o estoque](assets/demonstracao-agente.png)](assets/demonstracao-agente.mp4)
+
+[▶ Assistir ou baixar o vídeo (3min11s)](assets/demonstracao-agente.mp4)
+
+A gravação apresenta a execução local com a persona Joãozinho, incluindo uma consulta ao catálogo fictício por meio do MCP Toolbox. A conversa simula uma cotação. A ferramenta executa somente consultas de leitura, sem realizar reservas ou modificar o estoque.
+
 ## Como funciona
 
 ```mermaid
